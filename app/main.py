@@ -1,0 +1,1 @@
+from flask import Flask, jsonify\nfrom prometheus_flask_exporter import PrometheusMetrics\n\napp = Flask(__name__)\nmetrics = PrometheusMetrics(app)\n\n@app.route('/')\ndef hello_world():\n    return 'Hello, World!'\n\n@app.route('/health')\ndef health_check():\n    return jsonify({'status': 'ok'})\n\nif __name__ == '__main__':\n    app.run(host='0.0.0.0', port=5000)\n
